@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酸化還元 単元表 | GAMBA化学</title>
+<style>
+:root{
+  --bg:#f0f4ff;--card:#fff;
+  --primary:#2563eb;--primary-light:#dbeafe;--primary-dark:#1e40af;
+  --accent:#dc2626;--accent-light:#fee2e2;
+  --success:#16a34a;--success-light:#dcfce7;
+  --warn:#d97706;--warn-light:#fffbeb;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --teal:#0f766e;--teal-light:#ccfbf1;
+  --text:#1e293b;--text-sub:#64748b;
+  --border:#bfdbfe;--radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'BIZ UDPGothic','Meiryo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:60px;}
+
+/* ── NAV ── */
+.topnav{display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;flex-wrap:wrap;}
+.topnav .brand{font-weight:700;font-size:.95em;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 40%,#7c3aed 100%);
+  color:#fff;padding:32px 20px 28px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{content:'⚗️';font-size:120px;position:absolute;right:-20px;top:-20px;opacity:.08;line-height:1;}
+.hero .crumb{font-size:.78em;opacity:.7;margin-bottom:8px;letter-spacing:.08em;}
+.hero h1{font-size:clamp(1.6em,5vw,2.4em);font-weight:800;margin-bottom:10px;line-height:1.2;}
+.hero .sub{font-size:.88em;opacity:.88;line-height:1.8;max-width:560px;margin:0 auto;}
+.hero .stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.hero .stat{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 16px;font-size:.82em;font-weight:700;}
+
+.wrap{max-width:920px;margin:0 auto;}
+main{padding:24px 14px 0;}
+
+/* ── 章カード ── */
+.chapter{margin-bottom:28px;border-radius:var(--radius);overflow:hidden;border:1.5px solid;}
+.ch-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;color:#fff;flex-wrap:wrap;}
+.ch-header .ch-left{display:flex;align-items:center;gap:10px;}
+.ch-header .ch-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.25);font-size:.85em;font-weight:800;flex-shrink:0;}
+.ch-header h2{font-weight:800;font-size:1em;}
+.ch-header .ch-prog-wrap{display:flex;align-items:center;gap:8px;font-size:.78em;opacity:.9;}
+.ch-prog-bar{width:80px;height:6px;background:rgba(255,255,255,.3);border-radius:3px;overflow:hidden;}
+.ch-prog-fill{height:100%;background:#fff;border-radius:3px;}
+
+/* 章ごとのカラー */
+.ch-1{border-color:#93c5fd;}
+.ch-1 .ch-header{background:linear-gradient(90deg,#1e40af,#2563eb);}
+.ch-2{border-color:#5eead4;}
+.ch-2 .ch-header{background:linear-gradient(90deg,#0f766e,#14b8a6);}
+.ch-3{border-color:#c4b5fd;}
+.ch-3 .ch-header{background:linear-gradient(90deg,#6d28d9,#7c3aed);}
+.ch-4{border-color:#fca5a5;}
+.ch-4 .ch-header{background:linear-gradient(90deg,#b91c1c,#dc2626);}
+
+/* ── ページリスト ── */
+.page-list{background:var(--card);padding:8px;}
+.page-card{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:10px;
+  background:#fff;border:1.5px solid #e2e8f0;
+  margin-bottom:8px;text-decoration:none;color:var(--text);
+  transition:all .15s;-webkit-tap-highlight-color:transparent;
+}
+.page-card:last-child{margin-bottom:0;}
+.page-card:hover{border-color:var(--primary);background:var(--primary-light);transform:translateX(3px);}
+.page-card .pc-icon{font-size:1.25em;flex-shrink:0;width:30px;text-align:center;}
+.page-card .pc-body{flex:1;min-width:0;}
+.page-card .pc-title{font-weight:700;font-size:.92em;margin-bottom:3px;}
+.page-card .pc-desc{font-size:.78em;color:var(--text-sub);line-height:1.5;}
+.page-card .pc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.pc-tag{font-size:.7em;font-weight:700;padding:2px 8px;border-radius:10px;}
+.tag-lesson {background:var(--primary-light);color:var(--primary-dark);}
+.tag-practice{background:#fef9c3;color:#854d0e;}
+.tag-fill    {background:#fdf2f8;color:#831843;}
+.tag-half    {background:var(--purple-light);color:#4c1d95;}
+.tag-check   {background:var(--teal-light);color:#134e4a;}
+.tag-test    {background:var(--accent-light);color:#7f1d1d;}
+.tag-new     {background:#dcfce7;color:#14532d;}
+.tag-old     {background:#f1f5f9;color:#475569;}
+.page-card .pc-arrow{font-size:1em;color:#94a3b8;flex-shrink:0;}
+
+/* ── 学習フロー ── */
+.flow-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:20px;}
+.flow-title{font-weight:700;font-size:.95em;color:var(--primary-dark);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.flow-steps{display:flex;flex-direction:column;gap:8px;}
+.flow-step{display:flex;align-items:center;gap:10px;font-size:.87em;}
+.flow-step .fs-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:.78em;font-weight:700;flex-shrink:0;}
+.flow-step a{color:var(--primary-dark);font-weight:700;text-decoration:none;}
+.flow-step a:hover{text-decoration:underline;}
+.flow-step .fs-note{color:var(--text-sub);}
+.flow-divider{display:flex;align-items:center;gap:6px;padding:2px 0 2px 34px;}
+.flow-divider::before{content:'';display:block;width:1px;height:12px;background:#cbd5e1;}
+
+/* ── 縦型分数 ── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.9em;line-height:1.1;}
+.frac .fn{padding:0 3px;border-bottom:1.5px solid currentColor;}
+.frac .fd{padding:0 3px;}
+
+/* フッター */
+.footer-note{text-align:center;font-size:.8em;color:var(--text-sub);padding:16px 14px 0;line-height:1.8;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.chapter{animation:fadeUp .35s ease both;}
+.chapter:nth-child(2){animation-delay:.06s;}
+.chapter:nth-child(3){animation-delay:.12s;}
+.chapter:nth-child(4){animation-delay:.18s;}
+.chapter:nth-child(5){animation-delay:.24s;}
+
+@media(max-width:520px){
+  .hero .stats{gap:6px;}
+  .ch-prog-wrap{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="brand">⚗️ GAMBA 化学　酸化還元 単元表</span>
+</nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="crumb">化学基礎・化学 / 酸化還元</div>
+  <h1>酸化還元　単元表</h1>
+  <p class="sub">酸化数の定義から酸化剤・還元剤・半反応式まで、<br>順番に学んで力をつけていきましょう。</p>
+  <div class="stats">
+    <div class="stat">📚 4章構成</div>
+    <div class="stat">📝 全13ファイル</div>
+    <div class="stat">🎯 120問以上</div>
+    <div class="stat">💡 なぜ？ポップアップ付き</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ── おすすめ学習フロー ── -->
+<div class="flow-card">
+  <div class="flow-title">🗺️ おすすめの学習順序</div>
+  <div class="flow-steps">
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#1e40af;">1</span>
+      <a href="oxnum_lesson.html">第1章レッスン（酸化数の定義と計算）</a>
+      <span class="fs-note">← まずここから</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#1e40af;">2</span>
+      <a href="oxnum_practice.html">第1章練習問題（20問）</a>
+      <span class="fs-note">← 計算に慣れる</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#0f766e;">3</span>
+      <a href="oxred_def_lesson.html">第2章レッスン（4つの定義）</a>
+      <span class="fs-note">← 酸化・還元の本質を理解</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#0f766e;">4</span>
+      <a href="oxred_def_practice.html">第2章練習問題（20問）</a>
+      <span class="fs-note">← 4つの視点を定着させる</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#7c3aed;">5</span>
+      <a href="oxred_agent_lesson.html">第3章レッスン（酸化剤・還元剤）</a>
+      <span class="fs-note">← 色と反応を学ぶ</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#7c3aed;">6</span>
+      <a href="oxred_agent_fill.html">第3章語群穴埋め練習</a>
+      <span class="fs-note">← 反応前後を定着させる</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#7c3aed;">7</span>
+      <a href="oxred_agent_half.html">第3章半反応式ステッパー</a>
+      <span class="fs-note">← 作り方の手順を身につける</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#7c3aed;">8</span>
+      <a href="oxred_agent_practice.html">第3章練習問題（20問）</a>
+      <span class="fs-note">← 総合力を確認</span>
+    </div>
+    <div class="flow-divider"></div>
+
+    <div class="flow-step">
+      <span class="fs-num" style="background:#b91c1c;">9</span>
+      <a href="chem_oxred.html">第4章（旧）レッスン・練習・テスト</a>
+      <span class="fs-note">← 入試レベルへ</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第1章                                                         -->
+<!-- ============================================================ -->
+<div class="chapter ch-1">
+  <div class="ch-header">
+    <div class="ch-left">
+      <span class="ch-num">1</span>
+      <h2>第1章：酸化数の定義と計算</h2>
+    </div>
+    <div class="ch-prog-wrap">
+      <div class="ch-prog-bar"><div class="ch-prog-fill" style="width:100%;"></div></div>
+      <span>2 / 2 完成</span>
+    </div>
+  </div>
+  <div class="page-list">
+
+    <a href="oxnum_lesson.html" class="page-card">
+      <div class="pc-icon">📖</div>
+      <div class="pc-body">
+        <div class="pc-title">レッスン：酸化数の定義と計算</div>
+        <div class="pc-desc">5つのルール・x をおいた計算・例外（H₂O₂・NaH・OF₂）・よくある間違い5選。帰納的アプローチ。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-lesson">レッスン</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="oxnum_practice.html" class="page-card">
+      <div class="pc-icon">📝</div>
+      <div class="pc-body">
+        <div class="pc-title">練習問題（全20問）　ヒント付き</div>
+        <div class="pc-desc">単体・単原子イオン・化合物・多原子イオン・例外・入試頻出（KMnO₄・K₂Cr₂O₇・Fe₃O₄）を網羅。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-practice">練習問題</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第2章                                                         -->
+<!-- ============================================================ -->
+<div class="chapter ch-2">
+  <div class="ch-header">
+    <div class="ch-left">
+      <span class="ch-num">2</span>
+      <h2>第2章：酸化・還元の定義（4つの視点）</h2>
+    </div>
+    <div class="ch-prog-wrap">
+      <div class="ch-prog-bar"><div class="ch-prog-fill" style="width:100%;"></div></div>
+      <span>2 / 2 完成</span>
+    </div>
+  </div>
+  <div class="page-list">
+
+    <a href="oxred_def_lesson.html" class="page-card">
+      <div class="pc-icon">📖</div>
+      <div class="pc-body">
+        <div class="pc-title">レッスン：酸化・還元の定義</div>
+        <div class="pc-desc">①酸素 ②水素 ③電子 ④酸化数の4視点。SVG電子移動図・「なぜ水素を離すと酸化？」ポップアップ付き。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-lesson">レッスン</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="oxred_def_practice.html" class="page-card">
+      <div class="pc-icon">📝</div>
+      <div class="pc-body">
+        <div class="pc-title">練習問題（全20問）　ヒント付き</div>
+        <div class="pc-desc">酸素・水素・電子・酸化数の4視点、酸化剤と還元剤の識別、酸化還元かどうかの判定、自己酸化還元まで。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-practice">練習問題</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第3章                                                         -->
+<!-- ============================================================ -->
+<div class="chapter ch-3">
+  <div class="ch-header">
+    <div class="ch-left">
+      <span class="ch-num">3</span>
+      <h2>第3章：酸化剤・還元剤</h2>
+    </div>
+    <div class="ch-prog-wrap">
+      <div class="ch-prog-bar"><div class="ch-prog-fill" style="width:100%;"></div></div>
+      <span>4 / 4 完成</span>
+    </div>
+  </div>
+  <div class="page-list">
+
+    <a href="oxred_agent_lesson.html" class="page-card">
+      <div class="pc-icon">📖</div>
+      <div class="pc-body">
+        <div class="pc-title">レッスン：酸化剤8種・還元剤6種</div>
+        <div class="pc-desc">反応前後・色の変化・条件を色付き化学式で解説。H₂O₂・SO₂の二面性の理由ポップアップ（5個）付き。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-lesson">レッスン</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="oxred_agent_fill.html" class="page-card">
+      <div class="pc-icon">✏️</div>
+      <div class="pc-body">
+        <div class="pc-title">語群穴埋め練習（酸化剤16問・還元剤12問）</div>
+        <div class="pc-desc">チャレンジボタンで語群出現。タップして空欄を埋める形式。色付き化学式で反応前後を確認できる。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-fill">穴埋め練習</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="oxred_agent_half.html" class="page-card">
+      <div class="pc-icon">⚗️</div>
+      <div class="pc-body">
+        <div class="pc-title">半反応式ステッパー（全14種）</div>
+        <div class="pc-desc">試薬を選んで「次へ」で1ステップずつ。O→H→電荷の手順を丁寧に解説。完成ステップで花吹雪🎉</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-half">半反応式</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="oxred_agent_practice.html" class="page-card">
+      <div class="pc-icon">📝</div>
+      <div class="pc-body">
+        <div class="pc-title">練習問題（全20問）　ヒント付き</div>
+        <div class="pc-desc">反応前後・色・二面性・半反応式の正誤・e⁻ の mol の揃え方・接触法などの応用まで含む総合問題。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-practice">練習問題</span>
+          <span class="pc-tag tag-new">新シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 第4章（旧シリーズ）                                            -->
+<!-- ============================================================ -->
+<div class="chapter ch-4">
+  <div class="ch-header">
+    <div class="ch-left">
+      <span class="ch-num">4</span>
+      <h2>第4章：酸化還元滴定・COD・DO　（旧シリーズ）</h2>
+    </div>
+    <div class="ch-prog-wrap">
+      <div class="ch-prog-bar"><div class="ch-prog-fill" style="width:100%;"></div></div>
+      <span>6 / 6 完成</span>
+    </div>
+  </div>
+  <div class="page-list">
+
+    <a href="chem_oxred.html" class="page-card">
+      <div class="pc-icon">📖</div>
+      <div class="pc-body">
+        <div class="pc-title">旧レッスン：酸化還元(1)</div>
+        <div class="pc-desc">酸化数・酸化還元反応・酸化剤還元剤・半反応式の概要。「なぜ水素を離すと酸化？」図解コーナー付き。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-lesson">レッスン</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="chem_oxred_practice.html" class="page-card">
+      <div class="pc-icon">📝</div>
+      <div class="pc-body">
+        <div class="pc-title">旧練習問題：酸化還元(1)</div>
+        <div class="pc-desc">酸化数・酸化還元識別・酸化剤還元剤・半反応式の基礎問題。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-practice">練習問題</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="chem_oxred_check.html" class="page-card">
+      <div class="pc-icon">📋</div>
+      <div class="pc-body">
+        <div class="pc-title">旧確認問題：酸化還元(1)</div>
+        <div class="pc-desc">酸化数計算・識別・半反応式・滴定基礎の4セクション。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-check">確認問題</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="chem_oxred_test.html" class="page-card">
+      <div class="pc-icon">🏆</div>
+      <div class="pc-body">
+        <div class="pc-title">旧単元末テスト：酸化還元(1)</div>
+        <div class="pc-desc">大学入試問題（岩手大・大阪工大・甲南大 改題）。KMnO₄滴定・過酸化水素滴定の計算問題含む。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-test">単元末テスト</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="chem_oxred2.html" class="page-card">
+      <div class="pc-icon">📖</div>
+      <div class="pc-body">
+        <div class="pc-title">旧レッスン：酸化還元(2) ─ ヨウ素滴定・COD・DO</div>
+        <div class="pc-desc">ヨウ素滴定の原理・バックタイトレーション・H₂O₂ 間接法・COD・ウィンクラー法（DO）。mol の橋渡し図解付き。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-lesson">レッスン</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+    <a href="chem_oxred_halfreaction.html" class="page-card">
+      <div class="pc-icon">⚗️</div>
+      <div class="pc-body">
+        <div class="pc-title">旧：半反応式マスター（フラッシュカード＋クイズ＋ステッパー＋二面性）</div>
+        <div class="pc-desc">①カードで覚える ②クイズで確認 ③半反応式ステッパー ④二面性マスター の4タブ。全12種・語群穴埋め付き。</div>
+        <div class="pc-tags">
+          <span class="pc-tag tag-half">半反応式</span>
+          <span class="pc-tag tag-fill">穴埋め</span>
+          <span class="pc-tag tag-old">旧シリーズ</span>
+        </div>
+      </div>
+      <div class="pc-arrow">›</div>
+    </a>
+
+  </div>
+</div>
+
+
+<div class="footer-note">
+  GAMBA 化学　酸化還元単元　© 2025<br>
+  新シリーズは順次追加予定です。
+</div>
+
+</main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.chapter').forEach((ch, i) => {
+    ch.style.animationDelay = (i * 0.06) + 's';
+  });
+});
+</script>
+</body>
+</html>
